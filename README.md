@@ -244,3 +244,18 @@ RagApplication/
 └── .gitignore
 
 ⚙️ RAG Processing Pipeline
+Document Ingestion Pipeline
+
+User uploads a document.
+
+Backend validates the document.
+
+Text is extracted from the document.
+
+Extracted text is divided into chunks.
+
+Each chunk is converted into an embedding.
+
+Embeddings are stored in PostgreSQL using pgvector.
+
+Document metadata and processing status are saved.
