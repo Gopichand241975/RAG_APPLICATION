@@ -259,3 +259,242 @@ Each chunk is converted into an embedding.
 Embeddings are stored in PostgreSQL using pgvector.
 
 Document metadata and processing status are saved.
+
+Question Answering Pipeline
+
+User submits a question.
+
+The question is converted into an embedding.
+
+Vector database performs similarity search.
+
+Relevant document chunks are retrieved.
+
+Retrieved content is added to the LLM prompt.
+
+OpenAI generates an answer using the retrieved context.
+
+The API returns the answer and source references.
+
+🛠️ Prerequisites
+
+Install the following tools before running the application:
+
+.NET 10 SDK
+
+Visual Studio 2022 / Visual Studio Code
+
+PostgreSQL
+
+pgvector extension
+
+OpenAI API key
+
+Git
+
+Docker (optional)
+
+🚀 Getting Started
+
+Step 1: Clone the Repository
+
+git clone https://github.com/YOUR_USERNAME/RagApplication.git
+
+cd RagApplication
+
+Step 2: Configure the Database
+
+Create a PostgreSQL database:
+
+CREATE DATABASE RagDatabase;
+
+Enable the pgvector extension:
+
+CREATE EXTENSION IF NOT EXISTS vector;
+
+Step 3: Configure Application Settings
+
+Update appsettings.json:
+
+{
+  "ConnectionStrings": {
+    "DefaultConnection": "Host=localhost;Port=5432;Database=RagDatabase;Username=postgres;Password=YOUR_PASSWORD"
+  },
+  "OpenAI": {
+    "ApiKey": "YOUR_OPENAI_API_KEY",
+    "ChatModel": "YOUR_CHAT_MODEL",
+    "EmbeddingModel": "YOUR_EMBEDDING_MODEL"
+  }
+}
+
+Important: Never commit API keys or database passwords to GitHub. Use .NET User Secrets or environment variables.
+
+Step 4: Restore Dependencies
+
+dotnet restore
+
+Step 5: Apply Database Migrations
+
+dotnet ef database update --project Rag.Infrastructure --startup-project Rag.API
+
+Step 6: Run the Application
+
+dotnet run --project Rag.API
+
+Step 7: Access Swagger
+
+Open your browser:
+
+https://localhost:YOUR_PORT/swagger
+
+🔌 Planned API Endpoints
+
+Method
+
+Endpoint
+
+Description
+
+POST
+
+/api/auth/register
+
+Register user
+
+POST
+
+/api/auth/login
+
+Login
+
+POST
+
+/api/documents/upload
+
+Upload document
+
+GET
+
+/api/documents
+
+Get documents
+
+GET
+
+/api/documents/{id}
+
+Get document details
+
+DELETE
+
+/api/documents/{id}
+
+Delete document
+
+POST
+
+/api/chat/ask
+
+Ask AI question
+
+GET
+
+/api/chat/history
+
+Get chat history
+
+GET
+
+/api/chat/{id}
+
+Get conversation
+
+These are proposed endpoints; actual routes will be finalized during implementation.
+
+🔐 Security Considerations
+
+JWT-based authentication.
+
+Role-based authorization.
+
+Secure API key management.
+
+File type and file size validation.
+
+Document access isolation between users.
+
+Input validation and sanitization.
+
+Protection against prompt injection.
+
+Secure logging without exposing sensitive information.
+
+📈 Future Enhancements
+
+Support Excel and PowerPoint documents.
+
+Website content ingestion.
+
+Multi-tenant RAG architecture.
+
+Hybrid search (Keyword + Vector Search).
+
+Reranking for better retrieval accuracy.
+
+Streaming AI responses.
+
+Conversation memory.
+
+Document-level permissions.
+
+RAG evaluation and monitoring.
+
+Azure deployment.
+
+Support for multiple LLM providers.
+
+🎯 Project Goals
+
+This project aims to demonstrate how modern AI capabilities can be integrated into enterprise applications using the .NET ecosystem.
+
+It focuses on:
+
+Real-world RAG implementation.
+
+Clean Architecture.
+
+Scalable backend development.
+
+Vector database integration.
+
+AI-powered document search.
+
+Secure enterprise application design.
+
+🤝 Contributing
+
+Contributions, suggestions, and improvements are welcome.
+
+Fork the repository.
+
+Create a feature branch.
+
+Commit your changes.
+
+Push the branch.
+
+Submit a Pull Request.
+
+📄 License
+
+This project is licensed under the MIT License.
+
+👨‍💻 Author
+
+Developer: YOUR_NAME
+
+Project: AI-Powered RAG Application using .NET
+
+Technology: ASP.NET Core | OpenAI | PostgreSQL | pgvector
+
+⭐ If you find this project useful, consider giving it a star!
